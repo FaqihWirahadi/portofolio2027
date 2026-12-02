@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b14" />
+  <title>Portfolio — Faqih Wirahadi</title>
+  <meta name="description" content="Portofolio futuristik Muhammad Faqih Wirahadi Wijaya Kusuma — Web Developer dan IT Support." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'ui-sans-serif', 'sans-serif']
+          },
+          colors: {
+            ink: '#080b14',
+            glass: 'rgba(255,255,255,.055)',
+            aqua: '#7df9ff',
+            violet: '#a78bfa'
+          },
+          boxShadow: {
+            glow: '0 0 50px rgba(125,249,255,.12)',
+            glass: '0 24px 80px rgba(0,0,0,.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { background:#080b14; color:#eef2ff; overflow-x:hidden; }
+    .aurora {
+      position:fixed; inset:-25%; z-index:-3; pointer-events:none; filter:blur(70px);
+      background:
+        radial-gradient(ellipse at 18% 30%, rgba(53,115,255,.22), transparent 35%),
+        radial-gradient(ellipse at 78% 22%, rgba(143,72,255,.19), transparent 32%),
+        radial-gradient(ellipse at 58% 78%, rgba(25,218,207,.14), transparent 36%);
+      animation: auroraMove 28s ease-in-out infinite alternate;
+      transform: translate3d(0,0,0);
+    }
+    .aurora:after {
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 35% 60%, rgba(255,255,255,.045), transparent 40%);
+      animation: auroraMove 38s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes auroraMove {
+      0% { transform:translate(-3%, -2%) rotate(0deg) scale(1); }
+      50% { transform:translate(4%, 3%) rotate(8deg) scale(1.08); }
+      100% { transform:translate(-2%, 5%) rotate(-6deg) scale(1.02); }
+    }
+    .grid-bg {
+      position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.16;
+      background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:72px 72px;
+      mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    .glass {
+      position:relative; isolation:isolate;
+      background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+      border:1px solid rgba(255,255,255,.105);
+      backdrop-filter:blur(28px) saturate(145%); -webkit-backdrop-filter:blur(28px) saturate(145%);
+      box-shadow:0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.11);
+    }
+    .glass:before {
+      content:""; position:absolute; left:8%; right:8%; top:0; height:1px; z-index:-1;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),rgba(125,249,255,.35),transparent);
+    }
+    .text-gradient { background:linear-gradient(110deg,#f7fbff 5%,#a5f3fc 45%,#c4b5fd 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .pill { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.045); }
+    .project-art { position:relative; overflow:hidden; background:linear-gradient(135deg,rgba(34,211,238,.13),rgba(139,92,246,.15)); }
+    .project-art:after { content:""; position:absolute; width:240px;height:240px;border-radius:50%;right:-70px;top:-90px;background:rgba(125,249,255,.15);filter:blur(28px); }
+    .dock-wrap { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:40; }
+    .dock { display:flex; align-items:flex-end; gap:9px; padding:10px 12px; border-radius:24px; }
+    .dock-item { width:48px;height:48px; display:grid;place-items:center;border-radius:16px;transition:transform .18s ease,width .18s ease,height .18s ease,background .18s ease; transform-origin:bottom center; }
+    .dock-item:hover { background:rgba(255,255,255,.13); }
+    .dock-item svg { width:21px;height:21px; }
+    .dock-item.active { background:rgba(125,249,255,.13); color:#a5f3fc; border:1px solid rgba(125,249,255,.22); }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .orb { position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 0 30px rgba(125,249,255,.08),0 0 50px rgba(125,249,255,.06); }
+    .orb:after { content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid rgba(125,249,255,.16); }
+    .modal-backdrop { position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,5,12,.72);backdrop-filter:blur(14px); }
+    .modal-backdrop.open { display:flex; }
+    .modal-panel { width:min(100%,640px); max-height:85vh; overflow:auto; animation:modalIn .25s ease; }
+    @keyframes modalIn { from { opacity:0;transform:translateY(12px) scale(.98); } to { opacity:1;transform:translateY(0) scale(1); } }
+    .input-glass { width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:14px;padding:13px 15px;outline:none;transition:border .2s,box-shadow .2s; }
+    .input-glass:focus { border-color:rgba(125,249,255,.5);box-shadow:0 0 0 3px rgba(125,249,255,.08); }
+    .noise { position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }
+    @media (max-width:640px) { .dock-wrap { bottom:12px; } .dock { gap:5px;padding:8px; } .dock-item { width:43px;height:43px;border-radius:14px; } }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-300/20 selection:text-cyan-100">
+  <div class="aurora"></div><div class="grid-bg"></div><div class="noise"></div>
+
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 md:px-10">
+    <a href="#home" class="flex items-center gap-3" aria-label="Kembali ke beranda">
+      <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-white/[.06] font-display text-sm text-cyan-200">FW</span>
+      <span class="font-display text-sm font-semibold tracking-wide">faqih<span class="text-cyan-200">.dev</span></span>
+    </a>
+    <div class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs text-slate-400 sm:flex">
+      <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+      Open to opportunities
+    </div>
+    <a href="#contact" class="rounded-full border border-white/15 px-4 py-2 text-xs font-medium transition hover:border-cyan-200/40 hover:bg-cyan-200/5">Let's talk <span class="ml-1 text-cyan-200">↗</span></a>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 pb-36 md:px-10">
+    <!-- HERO -->
+    <section id="home" class="relative grid min-h-[78vh] items-center gap-12 py-14 md:grid-cols-[1.15fr_.85fr] md:py-20">
+      <div class="reveal relative z-10">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-200/[.045] px-3 py-1.5 text-[11px] tracking-[.16em] text-cyan-100/80">
+          <span class="h-1.5 w-1.5 rounded-full bg-cyan-200"></span> DIGITAL PORTFOLIO · 2027
+        </div>
+        <p class="mb-3 text-sm text-slate-400">Hi, I'm</p>
+        <h1 class="font-display text-5xl font-semibold leading-[1.04] tracking-[-.055em] sm:text-6xl lg:text-7xl">
+          Muhammad Faqih<br><span class="text-gradient">Wirahadi.</span>
+        </h1>
+        <h2 class="mt-6 text-lg font-medium text-slate-200 sm:text-xl">Web Developer <span class="text-slate-600">/</span> IT Support</h2>
+        <p class="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+          Saya membangun pengalaman digital yang fungsional, rapi, dan mudah digunakan — dari aplikasi web berbasis database hingga solusi teknologi yang membantu pekerjaan menjadi lebih efisien.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="group inline-flex items-center gap-3 rounded-full bg-cyan-100 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-white">
+            Explore my work <span class="transition group-hover:translate-x-1">↗</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm text-slate-200 transition hover:border-white/30 hover:bg-white/[.05]">Contact me</a>
+        </div>
+        <div class="mt-12 flex flex-wrap gap-2 text-xs text-slate-400">
+          <span class="pill rounded-full px-3 py-2">PHP · Laravel</span><span class="pill rounded-full px-3 py-2">MySQL</span><span class="pill rounded-full px-3 py-2">HTML / CSS</span><span class="pill rounded-full px-3 py-2">Bootstrap</span><span class="pill rounded-full px-3 py-2">Git / GitHub</span>
+        </div>
+      </div>
+      <div class="reveal relative mx-auto flex h-[330px] w-full max-w-md items-center justify-center md:h-[470px]" style="transition-delay:120ms">
+        <div class="orb h-[270px] w-[270px] md:h-[360px] md:w-[360px]"></div>
+        <div class="orb h-[220px] w-[220px] rotate-45 md:h-[300px] md:w-[300px]"></div>
+        <div class="absolute h-44 w-44 rounded-full bg-cyan-300/10 blur-3xl md:h-64 md:w-64"></div>
+        <div class="glass relative z-10 w-[250px] rounded-[28px] p-5 shadow-glow md:w-[290px]">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[.2em] text-slate-500">Profile / 001</span>
+            <span class="text-xs text-cyan-200">✦</span>
+          </div>
+          <div class="mt-6 flex items-center gap-4">
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-cyan-200/20 to-violet-300/20 font-display text-xl text-cyan-100">FW</div>
+            <div><p class="font-display text-sm font-semibold">Faqih Wirahadi</p><p class="mt-1 text-xs text-slate-400">Informatics Engineering</p></div>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-white/[.07] bg-black/20 p-3"><p class="text-[10px] text-slate-500">FOCUS</p><p class="mt-1 text-xs text-slate-200">Web Systems</p></div>
+            <div class="rounded-2xl border border-white/[.07] bg-black/20 p-3"><p class="text-[10px] text-slate-500">MINDSET</p><p class="mt-1 text-xs text-slate-200">Build · Improve</p></div>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 text-xs"><span class="text-slate-500">Based in Indonesia</span><span class="text-cyan-200">● Available</span></div>
+        </div>
+        <div class="glass absolute left-0 top-14 rounded-2xl px-4 py-3 text-xs text-slate-300 shadow-glass"><span class="mr-2 text-cyan-200">⌘</span> Build with purpose</div>
+        <div class="glass absolute bottom-12 right-0 rounded-2xl px-4 py-3 text-xs text-slate-300 shadow-glass"><span class="mr-2 text-violet-200">✧</span> Always learning</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal py-16 md:py-24">
+      <div class="mb-8 flex items-end justify-between gap-4"><div><p class="mb-3 text-xs tracking-[.2em] text-cyan-200/70">01 / ABOUT</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Curious by nature.<br><span class="text-slate-500">Builder by practice.</span></h2></div><span class="hidden text-xs text-slate-500 sm:block">A little about my approach ↘</span></div>
+      <div class="grid gap-5 md:grid-cols-[1.3fr_.7fr]">
+        <div class="glass rounded-3xl p-6 md:p-8"><p class="max-w-2xl text-sm leading-7 text-slate-300">Saya lulusan Teknik Informatika yang tertarik pada pengembangan aplikasi web dan dukungan teknologi informasi. Saya senang memecahkan masalah, mempelajari teknologi baru, serta mengubah kebutuhan pengguna menjadi sistem yang praktis dan terstruktur.</p><p class="mt-4 max-w-2xl text-sm leading-7 text-slate-400">Dalam setiap proyek, saya berusaha menjaga keseimbangan antara fungsi, kemudahan penggunaan, dan pengelolaan data yang baik.</p></div>
+        <div class="glass rounded-3xl p-6 md:p-8"><p class="text-xs tracking-[.16em] text-slate-500">TOOLKIT</p><div class="mt-5 flex flex-wrap gap-2"><span class="pill rounded-lg px-3 py-2 text-xs">PHP</span><span class="pill rounded-lg px-3 py-2 text-xs">Laravel</span><span class="pill rounded-lg px-3 py-2 text-xs">MySQL</span><span class="pill rounded-lg px-3 py-2 text-xs">Bootstrap</span><span class="pill rounded-lg px-3 py-2 text-xs">HTML & CSS</span><span class="pill rounded-lg px-3 py-2 text-xs">GitHub</span><span class="pill rounded-lg px-3 py-2 text-xs">IT Support</span></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal py-16 md:py-24">
+      <div class="mb-9 flex flex-wrap items-end justify-between gap-4"><div><p class="mb-3 text-xs tracking-[.2em] text-cyan-200/70">02 / SELECTED WORK</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Projects in focus<span class="text-cyan-200">.</span></h2></div><p class="max-w-sm text-sm leading-6 text-slate-400">Beberapa karya yang merepresentasikan proses belajar dan penerapan solusi digital.</p></div>
+      <div class="grid gap-5 md:grid-cols-2">
+        <button class="project-card glass group overflow-hidden rounded-3xl text-left transition duration-300 hover:-translate-y-1 hover:border-cyan-200/25" data-project="training">
+          <div class="project-art relative flex h-56 items-center justify-center">
+            <div class="absolute inset-0 opacity-30" style="background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px"></div>
+            <div class="relative z-10 w-[70%] rounded-2xl border border-white/15 bg-slate-950/60 p-4 shadow-2xl backdrop-blur-xl">
+              <div class="mb-4 flex items-center justify-between"><div class="flex gap-1"><i class="h-1.5 w-1.5 rounded-full bg-cyan-200"></i><i class="h-1.5 w-1.5 rounded-full bg-white/30"></i><i class="h-1.5 w-1.5 rounded-full bg-white/30"></i></div><span class="text-[9px] text-slate-500">TRAINING DASHBOARD</span></div>
+              <div class="h-2 w-2/3 rounded-full bg-white/15"></div><div class="mt-2 h-1.5 w-1/2 rounded-full bg-white/10"></div>
+              <div class="mt-5 grid grid-cols-3 gap-2"><div class="h-12 rounded-lg border border-cyan-200/15 bg-cyan-200/10"></div><div class="h-12 rounded-lg border border-violet-200/15 bg-violet-200/10"></div><div class="h-12 rounded-lg border border-white/10 bg-white/5"></div></div>
+            </div>
+            <span class="absolute bottom-4 right-4 z-10 rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[10px] text-slate-300">01 — Web App</span>
+          </div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="font-display text-xl font-semibold">Online Radio Training</h3><span class="text-xl text-cyan-200 transition group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></div><p class="mt-3 text-sm leading-6 text-slate-400">Sistem pelatihan online operator radio dengan alur peserta, materi, ujian, dan sertifikat digital.</p><div class="mt-5 flex flex-wrap gap-2"><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">PHP</span><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">MySQL</span><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">Agile</span></div></div>
+        </button>
+        <button class="project-card glass group overflow-hidden rounded-3xl text-left transition duration-300 hover:-translate-y-1 hover:border-violet-200/25" data-project="court">
+          <div class="project-art relative flex h-56 items-center justify-center" style="background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(59,130,246,.12))">
+            <div class="absolute inset-0 opacity-30" style="background-image:radial-gradient(rgba(255,255,255,.3) .7px,transparent .7px);background-size:16px 16px"></div>
+            <div class="relative z-10 w-[72%] rounded-2xl border border-white/15 bg-slate-950/65 p-4 shadow-2xl backdrop-blur-xl">
+              <div class="flex items-center gap-3"><div class="grid h-8 w-8 place-items-center rounded-lg bg-violet-200/10 text-violet-200">▤</div><div><div class="h-2 w-28 rounded-full bg-white/20"></div><div class="mt-1.5 h-1.5 w-20 rounded-full bg-white/10"></div></div></div>
+              <div class="mt-4 space-y-2"><div class="flex items-center justify-between rounded-lg bg-white/[.04] p-2"><span class="h-1.5 w-20 rounded-full bg-white/15"></span><span class="h-4 w-12 rounded bg-cyan-200/10"></span></div><div class="flex items-center justify-between rounded-lg bg-white/[.04] p-2"><span class="h-1.5 w-24 rounded-full bg-white/15"></span><span class="h-4 w-12 rounded bg-violet-200/10"></span></div><div class="flex items-center justify-between rounded-lg bg-white/[.04] p-2"><span class="h-1.5 w-16 rounded-full bg-white/15"></span><span class="h-4 w-12 rounded bg-white/10"></span></div></div>
+            </div>
+            <span class="absolute bottom-4 right-4 z-10 rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[10px] text-slate-300">02 — Information System</span>
+          </div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="font-display text-xl font-semibold">Court Schedule System</h3><span class="text-xl text-violet-200 transition group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></div><p class="mt-3 text-sm leading-6 text-slate-400">Aplikasi informasi jadwal sidang untuk membantu penyajian data agenda secara terstruktur dan mudah diakses.</p><div class="mt-5 flex flex-wrap gap-2"><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">Laravel</span><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">Database</span><span class="pill rounded-full px-3 py-1 text-[10px] text-slate-400">Web</span></div></div>
+        </button>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">Klik kartu proyek untuk melihat ringkasan detail.</p>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="journey" class="reveal py-16 md:py-24">
+      <div class="mb-10"><p class="mb-3 text-xs tracking-[.2em] text-cyan-200/70">03 / JOURNEY</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Learning never stops<span class="text-cyan-200">.</span></h2></div>
+      <div class="glass rounded-3xl p-6 md:p-9">
+        <div class="relative ml-2 border-l border-white/10 pl-7">
+          <div class="relative pb-10"><span class="absolute -left-[34px] top-1 h-3 w-3 rounded-full border-2 border-cyan-200 bg-ink shadow-[0_0_18px_rgba(125,249,255,.5)]"></span><div class="flex flex-wrap items-center gap-3"><span class="text-xs text-cyan-200">2026</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Education</span></div><h3 class="mt-3 font-display text-lg font-semibold">S1 Teknik Informatika</h3><p class="mt-1 text-sm text-slate-400">Universitas Muhammadiyah Cirebon</p><p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">Menyelesaikan studi dengan fokus pada pengembangan sistem informasi dan aplikasi web.</p></div>
+          <div class="relative pb-10"><span class="absolute -left-[34px] top-1 h-3 w-3 rounded-full border-2 border-violet-200 bg-ink"></span><div class="flex flex-wrap items-center gap-3"><span class="text-xs text-violet-200">Project experience</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Development</span></div><h3 class="mt-3 font-display text-lg font-semibold">Web Application Projects</h3><p class="mt-1 text-sm text-slate-400">Online training & court schedule system</p><p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">Menerapkan PHP, Laravel dasar–menengah, MySQL, serta proses pengembangan dan pengujian fitur.</p></div>
+          <div class="relative"><span class="absolute -left-[34px] top-1 h-3 w-3 rounded-full border-2 border-white/30 bg-ink"></span><div class="flex flex-wrap items-center gap-3"><span class="text-xs text-slate-300">Training</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Maritime Radio</span></div><h3 class="mt-3 font-display text-lg font-semibold">Operator Radio Training</h3><p class="mt-1 text-sm text-slate-400">ORU / komunikasi radio</p><p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">Mempelajari komunikasi radio, prosedur operasional, dan pentingnya ketelitian dalam pencatatan komunikasi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal py-16 md:py-24">
+      <div class="glass relative overflow-hidden rounded-[32px] p-6 md:p-10">
+        <div class="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-violet-400/10 blur-3xl"></div>
+        <div class="relative grid gap-10 md:grid-cols-[.9fr_1.1fr]">
+          <div><p class="mb-3 text-xs tracking-[.2em] text-cyan-200/70">04 / CONTACT</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Have a project<br><span class="text-gradient">in mind?</span></h2><p class="mt-5 max-w-sm text-sm leading-7 text-slate-400">Punya ide, peluang kerja, atau ingin berdiskusi tentang teknologi? Kirim pesan dan mari terhubung.</p><div class="mt-8 space-y-3 text-sm text-slate-400"><p><span class="mr-3 text-cyan-200">↗</span> Indonesia · Open to opportunities</p><p><span class="mr-3 text-cyan-200">✦</span> Web Development / IT Support</p></div></div>
+          <form id="contactForm" class="space-y-4">
+            <div><label for="name" class="mb-2 block text-xs text-slate-400">Your name</label><input id="name" name="name" class="input-glass text-sm" placeholder="Nama Anda" required /></div>
+            <div><label for="email" class="mb-2 block text-xs text-slate-400">Email address</label><input id="email" name="email" type="email" class="input-glass text-sm" placeholder="email@contoh.com" required /></div>
+            <div><label for="message" class="mb-2 block text-xs text-slate-400">Message</label><textarea id="message" name="message" rows="4" class="input-glass resize-y text-sm" placeholder="Ceritakan apa yang ingin Anda diskusikan..." required></textarea></div>
+            <button type="submit" class="inline-flex items-center gap-3 rounded-full bg-cyan-100 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-white">Send via email <span>↗</span></button>
+            <p id="formStatus" class="text-xs text-slate-400" aria-live="polite">Form akan membuka aplikasi email Anda.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 pb-28 text-xs text-slate-600 sm:flex-row md:px-10">
+    <p>© <span id="year"></span> Faqih Wirahadi. Designed in a little orbit.</p><p>Built with curiosity <span class="text-cyan-200">✦</span></p>
+  </footer>
+
+  <!-- Floating spatial dock -->
+  <nav class="dock-wrap" aria-label="Navigasi utama">
+    <div class="dock glass shadow-glass">
+      <a class="dock-item active" href="#home" data-dock aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z" stroke-linejoin="round"/></svg></a>
+      <a class="dock-item" href="#about" data-dock aria-label="About" title="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a class="dock-item" href="#projects" data-dock aria-label="Projects" title="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg></a>
+      <a class="dock-item" href="#journey" data-dock aria-label="Journey" title="Journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 7h14M5 17h14"/><circle cx="12" cy="7" r="2.5" fill="#080b14"/><circle cx="12" cy="17" r="2.5" fill="#080b14"/></svg></a>
+      <a class="dock-item" href="#contact" data-dock aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+    </div>
+  </nav>
+
+  <!-- Project detail modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel glass rounded-3xl p-6 md:p-8">
+      <div class="flex items-start justify-between gap-4"><div><p id="modalKicker" class="text-xs tracking-[.18em] text-cyan-200/70">PROJECT DETAILS</p><h3 id="modalTitle" class="mt-3 font-display text-2xl font-semibold"></h3></div><button id="modalClose" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:bg-white/10" aria-label="Tutup modal">✕</button></div>
+      <p id="modalDescription" class="mt-5 text-sm leading-7 text-slate-300"></p>
+      <div class="mt-6"><p class="text-xs text-slate-500">FEATURES</p><ul id="modalFeatures" class="mt-3 space-y-2 text-sm text-slate-400"></ul></div>
+      <div class="mt-7 flex flex-wrap gap-2" id="modalTech"></div>
+      <p class="mt-6 border-t border-white/10 pt-4 text-xs text-slate-500">Catatan: detail dapat disesuaikan dengan fitur dan kontribusi proyek yang sebenarnya.</p>
+    </div>
+  </div>
+
+  <script>
+    // ===== Edit detail proyek di object ini =====
+    const projects = {
+      training: {
+        title: 'Online Radio Training',
+        description: 'Aplikasi pelatihan online operator radio berbasis web. Sistem dirancang untuk membantu proses pendaftaran peserta, pengelolaan pelatihan, pembelajaran, dan administrasi sertifikat secara terintegrasi.',
+        features: ['Pendaftaran dan pengelolaan data peserta', 'Verifikasi administrasi dan pembayaran', 'Materi pelatihan serta ujian online', 'Pengelolaan sertifikat dan laporan dashboard'],
+        tech: ['PHP', 'MySQL', 'HTML / CSS', 'Agile']
+      },
+      court: {
+        title: 'Court Schedule System',
+        description: 'Sistem informasi jadwal sidang yang menyajikan agenda secara terstruktur agar informasi jadwal lebih mudah ditemukan dan dikelola.',
+        features: ['Penyajian jadwal sidang', 'Pengelolaan data agenda', 'Tampilan informasi yang responsif', 'Struktur data berbasis database'],
+        tech: ['Laravel', 'MySQL', 'Bootstrap', 'Git']
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalFeatures = document.getElementById('modalFeatures');
+    const modalTech = document.getElementById('modalTech');
+    let lastFocused = null;
+
+    function openProject(key) {
+      const project = projects[key];
+      if (!project) return;
+      lastFocused = document.activeElement;
+      modalTitle.textContent = project.title;
+      modalDescription.textContent = project.description;
+      modalFeatures.innerHTML = '';
+      project.features.forEach(feature => {
+        const li = document.createElement('li');
+        li.className = 'flex gap-3';
+        li.innerHTML = '<span class="text-cyan-200">✦</span>';
+        const span = document.createElement('span');
+        span.textContent = feature;
+        li.appendChild(span);
+        modalFeatures.appendChild(li);
+      });
+      modalTech.innerHTML = '';
+      project.tech.forEach(tech => {
+        const tag = document.createElement('span');
+        tag.className = 'pill rounded-full px-3 py-1.5 text-xs text-slate-300';
+        tag.textContent = tech;
+        modalTech.appendChild(tag);
+      });
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalClose').focus();
+    }
+    function closeProject() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocused) lastFocused.focus();
+    }
+    document.querySelectorAll('[data-project]').forEach(card => card.addEventListener('click', () => openProject(card.dataset.project)));
+    document.getElementById('modalClose').addEventListener('click', closeProject);
+    modal.addEventListener('click', event => { if (event.target === modal) closeProject(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeProject(); });
+
+    // Dock magnification based on pointer distance; accessible fallback on touch.
+    const dockItems = [...document.querySelectorAll('[data-dock]')];
+    const dock = document.querySelector('.dock');
+    dock.addEventListener('mousemove', event => {
+      dockItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const distance = Math.abs(event.clientX - center);
+        const scale = Math.max(1, 1.42 - distance / 135);
+        item.style.transform = `scale(${scale})`;
+        item.style.marginBottom = `${(scale - 1) * 7}px`;
+      });
+    });
+    dock.addEventListener('mouseleave', () => dockItems.forEach(item => {
+      item.style.transform = '';
+      item.style.marginBottom = '';
+    }));
+
+    // Reveal content as it enters the viewport.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Highlight the dock item for the visible section.
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          dockItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+    ['home','about','projects','journey','contact'].forEach(id => {
+      const section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+
+    // Form uses mailto so this standalone page needs no backend.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      // Replace this address with your real email.
+      const recipient = 'wirahadifaqih1@gamail.com';
+      const subject = encodeURIComponent('Portfolio contact — ' + name);
+      const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+      document.getElementById('formStatus').textContent = 'Membuka aplikasi email… Ganti alamat penerima pada kode jika belum dilakukan.';
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
